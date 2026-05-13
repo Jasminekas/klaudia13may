@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4 — Klaudia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #1a1612;
+  --paper:     #faf8f3;
+  --cream:     #f0ead8;
+  --gold:      #b5924c;
+  --gold-lt:   #f7edd6;
+  --navy:      #1e3a5f;
+  --navy-lt:   #d6e4f0;
+  --berry:     #7b2d8b;
+  --berry-lt:  #f0e0f5;
+  --rust:      #8b3a1a;
+  --rust-lt:   #f5e0d6;
+  --sage:      #3d6b4f;
+  --sage-lt:   #d6ede0;
+  --muted:     #8a8070;
+  --border:    #e0d8c8;
+  --r:         6px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Karla', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* TOP BAR */
+.masthead-stripe {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--navy) 0% 25%,
+    var(--gold) 25% 50%,
+    var(--berry) 50% 75%,
+    var(--sage) 75% 100%);
+}
+
+/* HEADER -- editorial magazine style */
+header {
+  background: var(--navy);
+  color: white;
+  padding: 2.5rem 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 22rem;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  right: -1rem;
+  top: -4rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.header-kicker {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: white;
+  max-width: 600px;
+}
+
+.header-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+.header-meta {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.meta-item { display: flex; flex-direction: column; }
+.meta-lbl  { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+.meta-val  { font-size: 0.88rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* MAIN */
+main { max-width: 880px; margin: 0 auto; padding: 0 3rem 5rem; }
+
+/* SECTION */
+.sec-kicker { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 2.8rem 0 0.4rem; }
+.sec-title  { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+.sec-sub    { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-bottom: 1.1rem; }
+.gold-rule  { height: 2px; background: linear-gradient(90deg, var(--gold) 60%, transparent); margin: 0.5rem 0 1.3rem; }
+
+/* VOCAB GRID */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 0.8rem 0 1.5rem;
+}
+
+.vocab-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.85rem 1rem;
+  border-top: 3px solid var(--berry);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.vocab-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.07); }
+
+.vc-slang   { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; color: var(--berry); margin-bottom: 4px; }
+.vc-meaning { font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.vc-eg      { font-size: 0.78rem; color: var(--muted); font-style: italic; line-height: 1.45; }
+
+/* READING -- felieton style */
+.article-header {
+  margin: 1.5rem 0 0;
+}
+
+.article-kicker {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.article-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+
+.article-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+
+.article-rule {
+  height: 3px;
+  background: var(--navy);
+  margin: 0.8rem 0 1.4rem;
+}
+
+.article-body {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink);
+  column-count: 2;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--border);
+}
+
+.article-body p { margin-bottom: 1rem; text-align: justify; }
+
+.article-body p:first-child::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.75;
+  margin-right: 8px;
+  margin-top: 6px;
+  color: var(--navy);
+}
+
+.pullquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--berry);
+  border-top: 2px solid var(--berry);
+  border-bottom: 2px solid var(--berry);
+  padding: 1rem 0;
+  margin: 1.2rem 0;
+  column-span: all;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.underline-prompt {
+  background: var(--navy-lt);
+  border-radius: var(--r);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--navy);
+  margin-bottom: 1.2rem;
+  border-left: 3px solid var(--navy);
+}
+
+/* EXERCISE CARD */
+.ex-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 1.2rem 0 2rem;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.3rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+
+.ex-id    { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.ex-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--ink); margin: 2px 0; }
+.ex-time  { font-size: 0.76rem; color: var(--muted); }
+
+.badge {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+}
+.b-vocab   { background: var(--berry-lt);  color: var(--berry); }
+.b-gram    { background: var(--rust-lt);   color: var(--rust);  }
+.b-read    { background: var(--navy-lt);   color: var(--navy);  }
+.b-speak   { background: var(--sage-lt);   color: var(--sage);  }
+.b-write   { background: var(--gold-lt);   color: #7a5c22;      }
+.b-reg     { background: var(--navy-lt);   color: var(--navy);  }
+
+.ex-body { padding: 1.2rem 1.4rem; }
+
+.instructions {
+  font-size: 0.82rem; color: var(--muted); font-style: italic;
+  background: var(--paper); border: 1px dashed var(--border);
+  border-radius: 4px; padding: 0.55rem 0.85rem; margin-bottom: 1.1rem; line-height: 1.5;
+}
+
+/* MCQ */
+.q-block { margin-bottom: 1.4rem; }
+.q-text  { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.5; }
+.options { display: flex; flex-direction: column; gap: 5px; }
+
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 0.42rem 0.8rem; border: 1px solid var(--border);
+  border-radius: 5px; font-size: 0.86rem; cursor: pointer;
+  transition: background .12s, border-color .12s; background: white; user-select: none;
+}
+.opt:hover   { background: var(--cream); border-color: var(--gold); }
+.opt.picked  { background: var(--gold-lt); border-color: var(--gold); }
+.opt.correct { background: var(--sage-lt); border-color: var(--sage); }
+.opt.wrong   { background: var(--rust-lt); border-color: var(--rust); text-decoration: line-through; color: var(--muted); }
+.opt-ltr     { font-weight: 600; color: var(--gold); min-width: 18px; padding-top: 1px; font-size: 0.8rem; }
+
+/* MATCHING */
+.match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+.match-col  { display: flex; flex-direction: column; gap: 6px; }
+.col-head   { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 3px 0 6px; border-bottom: 1px solid var(--border); margin-bottom: 2px; }
+.m-item     { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.8rem; border: 1px solid var(--border); border-radius: 5px; font-size: 0.84rem; background: white; }
+.m-num      { font-weight: 600; color: var(--berry); min-width: 18px; }
+.m-let      { font-weight: 600; color: var(--gold); min-width: 18px; }
+.m-ans      { margin-left: auto; }
+.ans-in     { width: 32px; border: none; border-bottom: 2px solid var(--gold); background: transparent; text-align: center; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--berry); outline: none; padding: 0 2px; text-transform: uppercase; }
+
+/* REGISTER TABLE */
+.register-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 0.8rem 0 1.2rem; }
+.register-table th { padding: 9px 12px; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: white; }
+.register-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.register-table tr:last-child td { border-bottom: none; }
+.th-formal { background: var(--navy); }
+.th-semi   { background: var(--sage); }
+.th-inf    { background: var(--berry); }
+
+/* REWRITE */
+.blunt { background: var(--rust-lt); border-left: 3px solid var(--rust); border-radius: 0 5px 5px 0; padding: 0.55rem 0.9rem; font-size: 0.88rem; color: var(--rust); font-style: italic; margin-bottom: 4px; }
+.rw-row { display: flex; align-items: center; gap: 8px; margin-bottom: 1.2rem; border-bottom: 1.5px solid var(--border); padding-bottom: 4px; }
+.rw-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; min-width: 70px; }
+.rw-in  { border: none; border-bottom: 1.5px solid var(--sage); background: transparent; font-family: 'Karla', sans-serif; font-size: 0.88rem; color: var(--ink); outline: none; width: 100%; padding: 2px 4px; }
+.rw-in:focus { border-bottom-color: var(--gold); }
+
+/* GRAMMAR BOX */
+.gram-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin: 0.8rem 0 1.2rem; }
+.gram-table th { padding: 9px 12px; text-align: left; background: var(--rust); color: white; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.gram-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.gram-table tr:nth-child(even) td { background: var(--rust-lt); }
+.gram-table td:first-child { font-weight: 600; color: var(--rust); font-style: italic; }
+
+/* SENTENCE STARTERS */
+.starter { background: var(--rust-lt); border-radius: 5px; padding: 0.65rem 1rem; margin-bottom: 0.75rem; display: flex; align-items: baseline; gap: 0; }
+.s-txt   { font-weight: 600; font-size: 0.88rem; color: var(--rust); white-space: nowrap; padding-right: 5px; }
+.s-in    { border: none; border-bottom: 1.5px solid var(--rust); background: transparent; font-family: 'Karla', sans-serif; font-size: 0.88rem; color: var(--ink); outline: none; flex: 1; min-width: 100px; padding: 1px 4px; }
+.s-in:focus { border-bottom-color: var(--gold); }
+
+/* WRITE AREAS */
+.wl { display: block; width: 100%; border: none; border-bottom: 1px solid var(--border); background: transparent; font-family: 'Karla', sans-serif; font-size: 0.88rem; color: var(--ink); outline: none; padding: 6px 2px; line-height: 1.5; resize: none; margin-bottom: 3px; }
+.wl:focus { border-bottom-color: var(--gold); }
+
+/* CHECK BUTTONS */
+.check-btn { background: var(--navy); color: white; border: none; border-radius: 5px; padding: 0.5rem 1.2rem; font-family: 'Karla', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; margin-top: 0.8rem; transition: background .15s; }
+.check-btn:hover { background: var(--gold); }
+.score { display: none; margin-left: 10px; font-size: 0.85rem; font-weight: 600; }
+
+/* HOMEWORK */
+.hw-box { background: var(--gold-lt); border: 2px solid var(--gold); border-radius: var(--r); padding: 1.5rem 1.8rem; margin-top: 2.5rem; }
+.hw-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.9rem; }
+.hw-task  { background: white; border-radius: 5px; padding: 0.9rem 1.1rem; margin: 0.75rem 0; font-size: 0.88rem; line-height: 1.7; border-left: 3px solid var(--gold); }
+.hw-task strong { color: var(--navy); }
+.hw-draft { width: 100%; min-height: 180px; border: 1px solid var(--border); border-radius: 5px; padding: 0.8rem; font-family: 'Karla', sans-serif; font-size: 0.88rem; color: var(--ink); outline: none; background: white; resize: vertical; line-height: 1.7; margin-top: 0.6rem; }
+.hw-draft:focus { border-color: var(--gold); }
+
+/* PRINT */
+.print-fab { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99; }
+.print-btn { background: var(--navy); color: white; border: none; border-radius: 8px; padding: 0.7rem 1.4rem; font-family: 'Karla', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; box-shadow: 0 4px 14px rgba(30,58,95,.3); transition: all .15s; }
+.print-btn:hover { background: var(--gold); transform: translateY(-1px); }
+
+@media (max-width: 660px) {
+  header { padding: 1.5rem; }
+  main   { padding: 0 1.4rem 3rem; }
+  .match-wrap { grid-template-columns: 1fr; }
+  .article-body { column-count: 1; }
+  .header-title { font-size: 1.9rem; }
+  .header-meta { flex-wrap: wrap; gap: 1rem; }
+}
+@media print {
+  .print-fab { display: none; }
+  body { background: white; }
+  .article-body { column-count: 2; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead-stripe"></div>
+
+<header>
+  <div class="header-kicker">English Training Programme · Session 4</div>
+  <h1 class="header-title">Slang, Informal English<br>& When to Use It</h1>
+  <div class="header-sub">Reading · Vocabulary · Register · Grammar: Wish / If Only / Third Conditional</div>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-lbl">Student</span><span class="meta-val">Klaudia</span></div>
+    <div class="meta-item"><span class="meta-lbl">Session</span><span class="meta-val">4 of 10</span></div>
+    <div class="meta-item"><span class="meta-lbl">Level</span><span class="meta-val">B2 to C1</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========================================== -->
+<!-- VOCAB WARM-UP                               -->
+<!-- ========================================== -->
+<div class="sec-kicker">Warm-Up</div>
+<div class="sec-title">Do You Know These Phrases?</div>
+<div class="sec-sub">Before we begin: what do you think each phrase means? Guess first, then discuss with your trainer.</div>
+<div class="gold-rule"></div>
+
+<div class="vocab-grid">
+  <div class="vocab-card"><div class="vc-slang">a total shambles</div><div class="vc-meaning">a complete mess or disaster</div><div class="vc-eg">"That meeting was a total shambles."</div></div>
+  <div class="vocab-card"><div class="vc-slang">on the ball</div><div class="vc-meaning">alert, organised, competent</div><div class="vc-eg">"She's really on the ball today."</div></div>
+  <div class="vocab-card"><div class="vc-slang">knackered</div><div class="vc-meaning">completely exhausted (British)</div><div class="vc-eg">"I'm absolutely knackered after that flight."</div></div>
+  <div class="vocab-card"><div class="vc-slang">to touch base</div><div class="vc-meaning">to check in / meet briefly</div><div class="vc-eg">"Let's touch base next week."</div></div>
+  <div class="vocab-card"><div class="vc-slang">dropped the ball</div><div class="vc-meaning">made a significant mistake</div><div class="vc-eg">"He really dropped the ball on that one."</div></div>
+  <div class="vocab-card"><div class="vc-slang">a bit cheeky</div><div class="vc-meaning">slightly bold, rude in a charming way</div><div class="vc-eg">"That's a bit cheeky, isn't it!"</div></div>
+  <div class="vocab-card"><div class="vc-slang">could do with</div><div class="vc-meaning">would benefit from / would like</div><div class="vc-eg">"I could really do with a coffee."</div></div>
+  <div class="vocab-card"><div class="vc-slang">nailed it</div><div class="vc-meaning">did something perfectly</div><div class="vc-eg">"You absolutely nailed that presentation."</div></div>
+</div>
+
+<!-- ========================================== -->
+<!-- READING TEXT                                -->
+<!-- ========================================== -->
+<div class="sec-kicker">Reading</div>
+<div class="gold-rule" style="margin-bottom:0.5rem"></div>
+
+<div class="underline-prompt">While you read: underline any phrase you find interesting, funny, or that you want to remember. There are no right answers -- just notice what strikes you.</div>
+
+<div class="article-header">
+  <div class="article-kicker">Personal Essay / Felieton</div>
+  <h2 class="article-title">Nobody Told Me English Had Two Modes</h2>
+  <div class="article-subtitle">A personal essay on learning that "knackered" is not appropriate in court</div>
+</div>
+<div class="article-rule"></div>
+
+<div class="article-body">
+  <p>When I started learning English, I was taught a very particular version of it. My textbooks were populated with people named Tim and Sarah who politely asked each other for directions and discussed the weather using complete, structurally perfect sentences. Tim never seemed tired. Sarah was never confused. Nobody was ever late, flustered, or running on their third coffee of the morning. It was a pleasant world, but it bore very little resemblance to any English-speaking place I would ever actually visit.</p>
+
+  <p>The first time I watched a British television series without subtitles, I was lost within five minutes. Not because the plot was complicated. Because the characters kept saying things that were technically English but functioned like a secret code. "That went pear-shaped." "She's having none of it." "Sorted." "Cheers." This last one confused me for an embarrassingly long time. I thought it was only for toasting wine. Turns out it means goodbye, thank you, good, and about twelve other things depending entirely on context and tone.</p>
+
+  <div class="pullquote">"The gap between Formal English and Informal English is wider than most language courses admit."</div>
+
+  <p>The thing nobody tells you about English is that it exists in at least two parallel universes. There is Formal English, which is precise, structured, and highly legible across all cultures. And then there is Informal English, which is alive, shifting, and entirely capable of making a fluent speaker feel like a tourist in a country they thought they knew.</p>
+
+  <p>Consider the word "fine". In formal English, fine means acceptable, satisfactory, without major problems. In real English, "I'm fine" can mean anything from "I am genuinely doing well" to "I am silently furious but I refuse to discuss it" to "please do not ask me any more questions". The word itself tells you nothing. The tone, the pause before it, the slight tightening around the eyes -- these are what carry the actual meaning. This is not something you can learn from a grammar book.</p>
+
+  <p>British slang is its own particular adventure. It is expressive, creative, and frequently baffling to outsiders. To be "knackered" is to be exhausted. To "flog a dead horse" is to persist with something that has already failed. If something is "a bit dodgy", it is suspicious or unreliable -- you might use it to describe a used car, a business deal, or an email you received at midnight asking for your bank details. Something described as "brilliant" might be extraordinary, or it might be entirely ordinary; again, the tone decides.</p>
+
+  <p>American informal English runs on enthusiasm in a way that can initially feel overwhelming. Where a British person might say "not bad at all", an American colleague is likely to describe the same situation as "amazing" or "absolutely awesome". Neither is insincere. They simply calibrate differently. Learning this distinction matters professionally: if you respond to genuine American praise with polite British understatement, you may come across as cold.</p>
+
+  <p>The register trap is real, and it catches people at every level. Register is simply the level of formality you choose for a given context. Get it right and nobody notices. Get it wrong and people notice immediately, even if they cannot explain why. Calling your senior partner "mate" in a first meeting is a register error. Saying "I am afraid the documents have not been received as of this date" in a text to a friend is also a register error, just in the other direction.</p>
+
+  <p>My advice is this: learn the slang, but learn it the way you learn a foreign instrument. First, understand how it works. Then, practise it in safe spaces. Then, deploy it carefully, with attention to your audience. A well-placed "that's a bit of a nightmare, isn't it" can establish more warmth and connection in ten seconds than three formal emails. But a poorly placed "I'm absolutely gutted" in a legal deposition will do the opposite.</p>
+
+  <p>The good news is that native speakers almost always appreciate the effort. Attempting informal language, even imperfectly, signals that you see them as a person and not just a professional contact. You do not have to be fluent in slang to benefit from it. You just have to know it exists, understand roughly what it means, and develop a sense -- slowly, through exposure and practice -- of when it belongs and when it does not. That sense, more than any vocabulary list, is what separates a competent English speaker from a confident one.</p>
+</div>
+
+<!-- ========================================== -->
+<!-- EXERCISE 1: VOCABULARY MATCH               -->
+<!-- ========================================== -->
+<div class="ex-card" style="margin-top:2rem">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 1</div>
+      <div class="ex-title">Match the Slang</div>
+      <div class="ex-time">About 8 minutes · Write the correct letter</div>
+    </div>
+    <div class="badge b-vocab">Vocabulary</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Match each word or phrase (1-10) with its meaning (a-j). All items appear in or connect to the reading text.</div>
+    <div class="match-wrap">
+      <div class="match-col">
+        <div class="col-head">Word / Phrase</div>
+        <div class="m-item"><span class="m-num">1.</span> knackered <span class="m-ans"><input class="ans-in" id="m1" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">2.</span> sorted <span class="m-ans"><input class="ans-in" id="m2" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">3.</span> a bit dodgy <span class="m-ans"><input class="ans-in" id="m3" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">4.</span> went pear-shaped <span class="m-ans"><input class="ans-in" id="m4" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">5.</span> nailed it <span class="m-ans"><input class="ans-in" id="m5" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">6.</span> on the ball <span class="m-ans"><input class="ans-in" id="m6" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">7.</span> a shambles <span class="m-ans"><input class="ans-in" id="m7" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">8.</span> cheers <span class="m-ans"><input class="ans-in" id="m8" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">9.</span> gutted <span class="m-ans"><input class="ans-in" id="m9" maxlength="1" placeholder="?"></span></div>
+        <div class="m-item"><span class="m-num">10.</span> could do with <span class="m-ans"><input class="ans-in" id="m10" maxlength="1" placeholder="?"></span></div>
+      </div>
+      <div class="match-col">
+        <div class="col-head">Meaning</div>
+        <div class="m-item"><span class="m-let">A.</span> did something perfectly or impressively</div>
+        <div class="m-item"><span class="m-let">B.</span> slightly suspicious or unreliable</div>
+        <div class="m-item"><span class="m-let">C.</span> thanks / goodbye (British informal)</div>
+        <div class="m-item"><span class="m-let">D.</span> would benefit from / would like</div>
+        <div class="m-item"><span class="m-let">E.</span> extremely disappointed</div>
+        <div class="m-item"><span class="m-let">F.</span> extremely tired, completely worn out</div>
+        <div class="m-item"><span class="m-let">G.</span> alert, competent, paying close attention</div>
+        <div class="m-item"><span class="m-let">H.</span> went wrong, failed unexpectedly</div>
+        <div class="m-item"><span class="m-let">I.</span> a complete mess or state of chaos</div>
+        <div class="m-item"><span class="m-let">J.</span> arranged, resolved, all taken care of</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMatch({m1:'F',m2:'J',m3:'B',m4:'H',m5:'A',m6:'G',m7:'I',m8:'C',m9:'E',m10:'D'},'ms1')">Check answers</button>
+    <span class="score" id="ms1"></span>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- EXERCISE 2: SLANG IN CONTEXT               -->
+<!-- ========================================== -->
+<div class="ex-card">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 2</div>
+      <div class="ex-title">Choose the Right Slang in Context</div>
+      <div class="ex-time">About 8 minutes</div>
+    </div>
+    <div class="badge b-vocab">Vocabulary</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Choose the slang word or phrase that best fits each situation. Think about register too: who is speaking, and to whom?</div>
+
+    <div id="slang-mcq">
+      <div class="q-block">
+        <div class="q-text">1. Your colleague just gave an excellent presentation to a difficult client. You say:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'s1','A')"><span class="opt-ltr">A</span>"That was passable."</div>
+          <div class="opt" onclick="pick(this,'s1','B')"><span class="opt-ltr">B</span>"You absolutely nailed it."</div>
+          <div class="opt" onclick="pick(this,'s1','C')"><span class="opt-ltr">C</span>"That was technically acceptable."</div>
+          <div class="opt" onclick="pick(this,'s1','D')"><span class="opt-ltr">D</span>"Well done to some extent."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">2. A British colleague emails to say the project plan changed completely. You ask what happened. They reply:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'s2','A')"><span class="opt-ltr">A</span>"It became suboptimal."</div>
+          <div class="opt" onclick="pick(this,'s2','B')"><span class="opt-ltr">B</span>"It failed comprehensively."</div>
+          <div class="opt" onclick="pick(this,'s2','C')"><span class="opt-ltr">C</span>"It went a bit pear-shaped, to be honest."</div>
+          <div class="opt" onclick="pick(this,'s2','D')"><span class="opt-ltr">D</span>"The parameters shifted negatively."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">3. You have been working since 6am and it is now 9pm. A close colleague asks how you are. You say:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'s3','A')"><span class="opt-ltr">A</span>"I am experiencing significant fatigue."</div>
+          <div class="opt" onclick="pick(this,'s3','B')"><span class="opt-ltr">B</span>"I'm absolutely knackered, to be honest."</div>
+          <div class="opt" onclick="pick(this,'s3','C')"><span class="opt-ltr">C</span>"My energy levels are depleted."</div>
+          <div class="opt" onclick="pick(this,'s3','D')"><span class="opt-ltr">D</span>"I am fine, thank you."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">4. The hotel booking website looks unprofessional and the reviews are wildly inconsistent. You tell a friend:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'s4','A')"><span class="opt-ltr">A</span>"The platform presents credibility issues."</div>
+          <div class="opt" onclick="pick(this,'s4','B')"><span class="opt-ltr">B</span>"I am uncertain of its reputability."</div>
+          <div class="opt" onclick="pick(this,'s4','C')"><span class="opt-ltr">C</span>"This website looks a bit dodgy to me."</div>
+          <div class="opt" onclick="pick(this,'s4','D')"><span class="opt-ltr">D</span>"The reviews lack statistical coherence."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">5. Your colleague has organised all the logistics for a big client meeting. You text them:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'s5','A')"><span class="opt-ltr">A</span>"Organisational requirements have been fulfilled."</div>
+          <div class="opt" onclick="pick(this,'s5','B')"><span class="opt-ltr">B</span>"All good?"</div>
+          <div class="opt" onclick="pick(this,'s5','C')"><span class="opt-ltr">C</span>"Is everything sorted?"</div>
+          <div class="opt" onclick="pick(this,'s5','D')"><span class="opt-ltr">D</span>"Has the situation been resolved?"</div>
+        </div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkSet('slang-mcq',{s1:'B',s2:'C',s3:'B',s4:'C',s5:'C'},'sms')">Check answers</button>
+    <span class="score" id="sms"></span>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- REGISTER SECTION                            -->
+<!-- ========================================== -->
+<div class="sec-kicker">Register</div>
+<div class="sec-title">The Three Zones of English</div>
+<div class="sec-sub">The same idea -- three very different ways of saying it. Knowing which zone you are in is as important as knowing the words.</div>
+<div class="gold-rule"></div>
+
+<table class="register-table">
+  <thead>
+    <tr>
+      <th class="th-formal" style="width:33%">Formal</th>
+      <th class="th-semi"   style="width:33%">Semi-Formal</th>
+      <th class="th-inf"    style="width:33%">Informal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Legal docs, court, first meeting with senior partners</td>
+      <td>Professional emails, client calls, conferences</td>
+      <td>Close colleagues, friends, social events after work</td>
+    </tr>
+    <tr>
+      <td>Full sentences, no contractions, technical vocabulary</td>
+      <td>Contractions OK, some idioms, warm but professional</td>
+      <td>Slang, idioms, short sentences, interruptions normal</td>
+    </tr>
+    <tr>
+      <td>"The matter has been referred to the relevant department."</td>
+      <td>"Thanks for getting back to me. Let's touch base next week."</td>
+      <td>"That meeting was a total shambles. I'm absolutely knackered."</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ========================================== -->
+<!-- EXERCISE 3: REGISTER ERRORS                -->
+<!-- ========================================== -->
+<div class="ex-card">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 3</div>
+      <div class="ex-title">Fix the Register Error</div>
+      <div class="ex-time">About 6 minutes · Write or discuss</div>
+    </div>
+    <div class="badge b-reg">Register</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Each sentence has a register problem. Identify what is wrong (too formal? too informal?) and rewrite it in the correct register.</div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin-bottom:4px">1. Email to a managing partner you have never met:<br><span style="font-style:italic;color:var(--rust)">"Hey! Cheers for the docs, they're well sorted!"</span></div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:5px">Problem: <input style="border:none;border-bottom:1.5px solid var(--border);background:transparent;outline:none;width:70%;font-family:'Karla',sans-serif;font-size:0.8rem;" placeholder="Too informal / formal?"></div>
+    <div class="rw-row"><span class="rw-lbl">Better:</span><input class="rw-in" type="text" placeholder="Rewrite in the correct register..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin-bottom:4px">2. Text to a close colleague who is running late:<br><span style="font-style:italic;color:var(--rust)">"I wish to inform you that I shall be approximately twelve minutes delayed."</span></div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:5px">Problem: <input style="border:none;border-bottom:1.5px solid var(--border);background:transparent;outline:none;width:70%;font-family:'Karla',sans-serif;font-size:0.8rem;" placeholder="Too informal / formal?"></div>
+    <div class="rw-row"><span class="rw-lbl">Better:</span><input class="rw-in" type="text" placeholder="Rewrite in the correct register..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin-bottom:4px">3. Speaking to a client during a formal presentation:<br><span style="font-style:italic;color:var(--rust)">"So yeah, basically the contract is a bit dodgy in places."</span></div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:5px">Problem: <input style="border:none;border-bottom:1.5px solid var(--border);background:transparent;outline:none;width:70%;font-family:'Karla',sans-serif;font-size:0.8rem;" placeholder="Too informal / formal?"></div>
+    <div class="rw-row"><span class="rw-lbl">Better:</span><input class="rw-in" type="text" placeholder="Rewrite in the correct register..."></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- GRAMMAR SECTION                             -->
+<!-- ========================================== -->
+<div class="sec-kicker">Grammar</div>
+<div class="sec-title">Wish, If Only and the Third Conditional</div>
+<div class="sec-sub">The language of regret, reflection and imagining things differently. Very common in natural spoken English.</div>
+<div class="gold-rule"></div>
+
+<table class="gram-table">
+  <thead><tr><th style="width:30%">Structure</th><th style="width:35%">Meaning</th><th style="width:35%">Example</th></tr></thead>
+  <tbody>
+    <tr><td>I wish + past simple</td><td>I want the present to be different</td><td>"I wish I spoke better English at conferences."</td></tr>
+    <tr><td>I wish + would + infinitive</td><td>Frustration about someone's behaviour</td><td>"I wish my clients would respond faster."</td></tr>
+    <tr><td>If only + past simple</td><td>Strong version of "I wish" -- more emotional</td><td>"If only I had more time to prepare."</td></tr>
+    <tr><td>If only + past perfect</td><td>Regret about the past -- cannot change it</td><td>"If only I had studied English at university."</td></tr>
+    <tr><td>If + past perfect, would have + past participle</td><td>Imagining a different past</td><td>"If I had known about register, I would have spoken differently."</td></tr>
+    <tr><td>... could have / might have ...</td><td>Less certain version of the 3rd conditional</td><td>"If she had practised, she might have felt less nervous."</td></tr>
+  </tbody>
+</table>
+
+<div style="background:var(--rust-lt);border-left:3px solid var(--rust);border-radius:0 5px 5px 0;padding:0.7rem 1rem;font-size:0.85rem;color:var(--rust);margin:0.8rem 0 1.5rem;line-height:1.6">
+  <strong>Watch out:</strong> After "wish" and "if only", we use <strong>past simple</strong> for present wishes ("I wish I knew...") and <strong>past perfect</strong> for past regrets ("I wish I had known..."). Do not use "would" directly after "wish" when talking about yourself -- only about others' behaviour.
+</div>
+
+<!-- ========================================== -->
+<!-- EXERCISE 4: MCQ GRAMMAR                    -->
+<!-- ========================================== -->
+<div class="ex-card">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 4</div>
+      <div class="ex-title">Choose the Correct Form</div>
+      <div class="ex-time">About 6 minutes</div>
+    </div>
+    <div class="badge b-gram">Grammar</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Choose the correct option. Think carefully about whether the situation is present or past, and whether it is a wish or a regret.</div>
+
+    <div id="gram-mcq">
+      <div class="q-block">
+        <div class="q-text">1. She missed the conference because of a flight delay. She says:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g1','A')"><span class="opt-ltr">A</span>"I wish I was at the conference."</div>
+          <div class="opt" onclick="pick(this,'g1','B')"><span class="opt-ltr">B</span>"If only I had caught the earlier flight."</div>
+          <div class="opt" onclick="pick(this,'g1','C')"><span class="opt-ltr">C</span>"I wish I catch the earlier flight."</div>
+          <div class="opt" onclick="pick(this,'g1','D')"><span class="opt-ltr">D</span>"I would have wished I fly earlier."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">2. A colleague is always late to meetings. You say:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g2','A')"><span class="opt-ltr">A</span>"I wish he would arrive on time."</div>
+          <div class="opt" onclick="pick(this,'g2','B')"><span class="opt-ltr">B</span>"I wish he arrived on time."</div>
+          <div class="opt" onclick="pick(this,'g2','C')"><span class="opt-ltr">C</span>"I wish he has arrived on time."</div>
+          <div class="opt" onclick="pick(this,'g2','D')"><span class="opt-ltr">D</span>"If only he would have arrived on time."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">3. You studied French instead of English at school. Now you think:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g3','A')"><span class="opt-ltr">A</span>"If I had studied English, I would be more confident now."</div>
+          <div class="opt" onclick="pick(this,'g3','B')"><span class="opt-ltr">B</span>"If I studied English, I would have been more confident."</div>
+          <div class="opt" onclick="pick(this,'g3','C')"><span class="opt-ltr">C</span>"If I would study English, I was more confident."</div>
+          <div class="opt" onclick="pick(this,'g3','D')"><span class="opt-ltr">D</span>"If I have studied English, I will be more confident."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">4. Complete the sentence: "If someone had told me about register, I _____ differently at that work event."</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g4','A')"><span class="opt-ltr">A</span>would speak</div>
+          <div class="opt" onclick="pick(this,'g4','B')"><span class="opt-ltr">B</span>had spoken</div>
+          <div class="opt" onclick="pick(this,'g4','C')"><span class="opt-ltr">C</span>would have spoken</div>
+          <div class="opt" onclick="pick(this,'g4','D')"><span class="opt-ltr">D</span>was speaking</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">5. You did not get a job you really wanted. You say to a friend:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g5','A')"><span class="opt-ltr">A</span>"I wish I got the job."</div>
+          <div class="opt" onclick="pick(this,'g5','B')"><span class="opt-ltr">B</span>"I wish I had got the job."</div>
+          <div class="opt" onclick="pick(this,'g5','C')"><span class="opt-ltr">C</span>"If only I would get the job."</div>
+          <div class="opt" onclick="pick(this,'g5','D')"><span class="opt-ltr">D</span>"I wish I have got the job."</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-text">6. Choose the correct sentence about a missed opportunity:</div>
+        <div class="options">
+          <div class="opt" onclick="pick(this,'g6','A')"><span class="opt-ltr">A</span>"If she arrived earlier, she might catch the flight."</div>
+          <div class="opt" onclick="pick(this,'g6','B')"><span class="opt-ltr">B</span>"If she had arrived earlier, she might have caught the flight."</div>
+          <div class="opt" onclick="pick(this,'g6','C')"><span class="opt-ltr">C</span>"If she would arrive earlier, she caught the flight."</div>
+          <div class="opt" onclick="pick(this,'g6','D')"><span class="opt-ltr">D</span>"If she arrives earlier, she would have caught the flight."</div>
+        </div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkSet('gram-mcq',{g1:'B',g2:'A',g3:'A',g4:'C',g5:'B',g6:'B'},'gms')">Check answers</button>
+    <span class="score" id="gms"></span>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- EXERCISE 5: GRAMMAR TRANSFORMATION         -->
+<!-- ========================================== -->
+<div class="ex-card">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 5</div>
+      <div class="ex-title">Rewrite Using Wish, If Only or Third Conditional</div>
+      <div class="ex-time">About 6 minutes · Written then discuss</div>
+    </div>
+    <div class="badge b-gram">Grammar</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Rewrite each sentence using the structure shown. More than one correct answer may be possible.</div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin:0.8rem 0 0.3rem">1. "It's a shame I didn't study law in English."<span style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-left:8px">Use: wish + past perfect</span></div>
+    <div class="rw-row"><span class="rw-lbl">Rewrite:</span><input class="rw-in" type="text" placeholder="I wish I had..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin:0.8rem 0 0.3rem">2. "She didn't prepare and the presentation failed."<span style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-left:8px">Use: 3rd conditional</span></div>
+    <div class="rw-row"><span class="rw-lbl">Rewrite:</span><input class="rw-in" type="text" placeholder="If she had..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin:0.8rem 0 0.3rem">3. "My colleague sends too many emails late at night. It's exhausting."<span style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-left:8px">Use: wish + would</span></div>
+    <div class="rw-row"><span class="rw-lbl">Rewrite:</span><input class="rw-in" type="text" placeholder="I wish my colleague would..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin:0.8rem 0 0.3rem">4. "I didn't take an internship in London. Now I'm not confident in English."<span style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-left:8px">Use: mixed conditional</span></div>
+    <div class="rw-row"><span class="rw-lbl">Rewrite:</span><input class="rw-in" type="text" placeholder="If I had taken the internship, I would..."></div>
+
+    <div style="font-weight:500;font-size:0.88rem;margin:0.8rem 0 0.3rem">5. "It's a shame I don't know more slang."<span style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-left:8px">Use: if only + past simple</span></div>
+    <div class="rw-row"><span class="rw-lbl">Rewrite:</span><input class="rw-in" type="text" placeholder="If only I knew..."></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- EXERCISE 6: ABOUT YOU                       -->
+<!-- ========================================== -->
+<div class="ex-card">
+  <div class="ex-head">
+    <div>
+      <div class="ex-id">Exercise 6</div>
+      <div class="ex-title">About Your Own Life -- Speaking and Writing</div>
+      <div class="ex-time">About 5 minutes · Then discuss with your trainer</div>
+    </div>
+    <div class="badge b-speak">Speaking</div>
+  </div>
+  <div class="ex-body">
+    <div class="instructions">Complete each sentence about a real situation from your own life or work. There are no wrong answers here -- only your experience.</div>
+
+    <div class="starter"><span class="s-txt">I wish I had</span><input class="s-in" type="text" placeholder="... (something from your past you'd like to change)"></div>
+    <div class="starter"><span class="s-txt">If only I</span><input class="s-in" type="text" placeholder="... (a present wish -- something you wish were different now)"></div>
+    <div class="starter"><span class="s-txt">I wish my clients / colleagues would</span><input class="s-in" type="text" placeholder="... (something about their behaviour)"></div>
+    <div class="starter"><span class="s-txt">If I had known about</span><input class="s-in" type="text" placeholder="..., I would have ..."></div>
+    <div class="starter"><span class="s-txt">If only I had</span><input class="s-in" type="text" placeholder="... earlier in my career ..."></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- HOMEWORK                                    -->
+<!-- ========================================== -->
+<div class="hw-box">
+  <div class="hw-title">Homework for Session 5</div>
+
+  <div class="hw-task">
+    <strong>Task 1 -- Informal writing (120-160 words)</strong><br><br>
+    Write a short, casual message (imagine a WhatsApp message or informal email) to a British friend or colleague after a difficult work week. Use at least four slang words or informal phrases from today. Make it feel genuinely warm and casual -- not a formal email with slang inserted!<br><br>
+    You can write about anything real from your week.
+    <div style="margin-top:0.8rem;font-size:0.78rem;color:var(--muted);font-weight:600">Draft here:</div>
+    <textarea class="hw-draft" placeholder="Hey [name]! What a week it's been..."></textarea>
+  </div>
+
+  <div class="hw-task" style="border-left-color:var(--rust)">
+    <strong>Task 2 -- Grammar reflection (5-10 sentences)</strong><br><br>
+    Think of a real professional situation: a meeting, a trip, a conversation, a decision. Write about it using at least two of the following:<br>
+    "I wish I had..." / "If only I had..." / "If I had..., I would have..."<br><br>
+    This can be a moment where things went well or badly -- both work.
+    <div style="margin-top:0.8rem;font-size:0.78rem;color:var(--muted);font-weight:600">Draft here:</div>
+    <textarea class="hw-draft" placeholder="I wish I had...&#10;If only I had...&#10;If I had..., I would have..."></textarea>
+  </div>
+
+  <div class="hw-task" style="border-left-color:var(--berry)">
+    <strong>Task 3 -- Optional self-study listening</strong><br><br>
+    Listen to one episode of a British podcast. Some good starting points:<br>
+    "Desert Island Discs" (BBC Radio 4) / "The Rest Is Politics" / "Friday Night Comedy" (BBC Radio 4)<br><br>
+    Write down three phrases you had never heard before. Bring them to Session 5!
+    <textarea class="hw-draft" style="min-height:80px" placeholder="Phrase 1:&#10;Phrase 2:&#10;Phrase 3:"></textarea>
+  </div>
+</div>
+
+</main>
+
+<div class="print-fab">
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<script>
+const picks = {};
+
+function pick(el, qid, letter) {
+  el.closest('.options').querySelectorAll('.opt').forEach(o => o.classList.remove('picked'));
+  el.classList.add('picked');
+  picks[qid] = letter;
+}
+
+function checkSet(containerId, keyMap, scoreId) {
+  let correct = 0, total = Object.keys(keyMap).length;
+  Object.entries(keyMap).forEach(([qid, ans]) => {
+    const container = document.getElementById(containerId);
+    const optEl = container.querySelector(`[onclick*="'${qid}'"]`);
+    if (!optEl) return;
+    optEl.closest('.options').querySelectorAll('.opt').forEach(o => {
+      o.classList.remove('picked','correct','wrong');
+      const l = o.querySelector('.opt-ltr').textContent.trim();
+      if (l === ans) o.classList.add('correct');
+      else if (l === picks[qid] && picks[qid] !== ans) o.classList.add('wrong');
+    });
+    if (picks[qid] === ans) correct++;
+  });
+  const sc = document.getElementById(scoreId);
+  sc.style.display = 'inline-block';
+  sc.textContent = `${correct}/${total} correct`;
+  sc.style.color = correct===total ? '#3d6b4f' : correct >= total*0.6 ? '#b5924c' : '#8b3a1a';
+  sc.style.fontWeight = '600';
+}
+
+const matchKey = {m1:'F',m2:'J',m3:'B',m4:'H',m5:'A',m6:'G',m7:'I',m8:'C',m9:'E',m10:'D'};
+function checkMatch(keys, scoreId) {
+  let correct = 0, total = Object.keys(keys).length;
+  Object.entries(keys).forEach(([id, ans]) => {
+    const inp = document.getElementById(id);
+    const val = inp.value.trim().toUpperCase();
+    inp.style.color = val === ans ? '#3d6b4f' : val ? '#8b3a1a' : '#b5924c';
+    inp.style.borderBottomColor = val === ans ? '#3d6b4f' : val ? '#8b3a1a' : '#b5924c';
+    if (val === ans) correct++;
+  });
+  const sc = document.getElementById(scoreId);
+  sc.style.display = 'inline-block';
+  sc.textContent = `${correct}/${total} correct`;
+  sc.style.color = correct===total ? '#3d6b4f' : correct >= total*0.6 ? '#b5924c' : '#8b3a1a';
+  sc.style.fontWeight = '600';
+}
+
+// Auto-grow textareas
+document.querySelectorAll('textarea').forEach(ta => {
+  ta.addEventListener('input', () => {
+    if (!ta.classList.contains('hw-draft')) {
+      ta.style.height = 'auto';
+      ta.style.height = ta.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+</body>
+</html>
